@@ -35,9 +35,13 @@ setup(
     },
     entry_points={
         'console_scripts': [
-        	'patrol_node = patrol_robot.scripts.patrol_node:main',
-        	'anomaly_detection_node = patrol_robot.scripts.anomaly_detection_node:main',
-        	'obstacle_avoidance_node = patrol_robot.scripts.obstacle_avoidance_node:main',
-    	],
+            'patrol_node = patrol_robot.scripts.patrol_node:main',
+            'anomaly_detection_node = patrol_robot.scripts.anomaly_detection_node:main',
+            'obstacle_avoidance_node = patrol_robot.scripts.obstacle_avoidance_node:main',
+            'initial_pose_publisher = patrol_robot.scripts.initial_pose_publisher:main',
+            'map_status_checker = patrol_robot.scripts.map_status_checker:main', 
+            'tf_checker = patrol_robot.tf_checker:main',
+        ],
     },
 )
+

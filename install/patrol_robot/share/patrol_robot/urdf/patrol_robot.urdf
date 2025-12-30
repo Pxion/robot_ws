@@ -4,12 +4,12 @@
   <link name="base_link">
     <visual>
       <geometry>
-        <box size="0.4 0.3 0.2"/> <!-- 长0.4m，宽0.3m，高0.2m → 路径宽度≥2m（满足5倍要求） -->
+        <box size="0.4 0.3 0.2"/>
       </geometry>
       <material name="yellow">
-        <color rgba="1 0.8 0 1"/> <!-- 黄色底座 -->
+        <color rgba="1 0.8 0 1"/>
       </material>
-      <pose>0 0 0.1 0 0 0</pose> <!-- 底座高度0.1m -->
+      <pose>0 0 0.1 0 0 0</pose>
     </visual>
     <collision>
       <geometry>
@@ -17,7 +17,6 @@
       </geometry>
       <pose>0 0 0.1 0 0 0</pose>
     </collision>
-    <!-- 惯性参数（仿真物理效果） -->
     <inertial>
       <mass value="2.0"/>
       <inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.02"/>
@@ -29,18 +28,18 @@
   <link name="left_wheel">
     <visual>
       <geometry>
-        <cylinder length="0.05" radius="0.08"/> <!-- 轮径0.16m -->
+        <cylinder length="0.05" radius="0.08"/>
       </geometry>
       <material name="black">
         <color rgba="0 0 0 1"/>
       </material>
-      <pose>0 0 0 1.57 0 0</pose>
+      <pose>0 0 0 0 1.57 0</pose>
     </visual>
     <collision>
       <geometry>
         <cylinder length="0.05" radius="0.08"/>
       </geometry>
-      <pose>0 0 0 1.57 0 0</pose>
+      <pose>0 0 0 0 1.57 0</pose>
     </collision>
     <inertial>
       <mass value="0.2"/>
@@ -52,7 +51,7 @@
     <parent link="base_link"/>
     <child link="left_wheel"/>
     <origin xyz="-0.15 0.17 -0.05" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/> <!-- 绕y轴旋转 -->
+    <axis xyz="0 1 0"/>
     <limit effort="10" velocity="10"/>
     <joint_properties damping="0.1" friction="0.1"/>
   </joint>
@@ -65,13 +64,13 @@
       </geometry>
       <material name="black"/>
        <color rgba="0 0 0 1"/>
-      <pose>0 0 0 1.57 0 0</pose> 
+      <pose>0 0 0 0 1.57 0</pose> 
     </visual>
     <collision>
       <geometry>
         <cylinder length="0.05" radius="0.08"/>
       </geometry>
-      <pose>0 0 0 1.57 0 0</pose>
+      <pose>0 0 0 0 1.57 0</pose>
     </collision>
     <inertial>
       <mass value="0.2"/>
@@ -92,10 +91,10 @@
   <link name="caster_wheel">
     <visual>
       <geometry>
-        <sphere radius="0.06"/> <!-- 球型万向轮 -->
+        <sphere radius="0.06"/>
       </geometry>
       <material name="black"/>
-      <pose>0 0 0 0 0 0</pose> <!-- 安装在底座前方 -->
+      <pose>0 0 0 0 0 0</pose>
     </visual>
     <collision>
       <geometry>
@@ -119,7 +118,7 @@
   <link name="camera_link">
     <visual>
       <geometry>
-        <box size="0.05 0.05 0.05"/> <!-- 相机尺寸 -->
+        <box size="0.05 0.05 0.05"/>
       </geometry>
       <material name="white">
         <color rgba="1 1 1 1"/>
@@ -148,7 +147,7 @@
   <link name="ultrasonic_link">
     <visual>
       <geometry>
-        <cylinder length="0.03" radius="0.02"/> <!-- 超声传感器尺寸 -->
+        <cylinder length="0.03" radius="0.02"/>
       </geometry>
       <material name="green">
         <color rgba="0 1 0 1"/>
@@ -170,39 +169,92 @@
   <joint name="ultrasonic_joint" type="fixed">
     <parent link="base_link"/>
     <child link="ultrasonic_link"/>
-    <origin xyz="0.19 0 0.12" rpy="0 0 0"/> 
+    <origin xyz="0.19 0 0.12" rpy="0 0 0"/>
   </joint>
 
-  <!-- Gazebo插件（让机器人在仿真中动起来） -->
-  <!-- 差速驱动插件（控制左右轮转速） -->
-  <gazebo>
-    <plugin name="gazebo_ros_diff_drive" filename="libgazebo_ros_diff_drive.so">
-      <ros>
-        <namespace>/</namespace>
-      </ros>
-      <left_joint>left_wheel_joint</left_joint>
-      <right_joint>right_wheel_joint</right_joint>
-      <wheel_separation>0.34</wheel_separation> <!-- 左右轮间距（0.17*2） -->
-      <wheel_radius>0.08</wheel_radius> <!-- 轮径 -->
-      <max_velocity>1.0</max_velocity> <!-- 最大速度 -->
-      <max_acceleration>0.5</max_acceleration> <!-- 最大加速度 -->
-    </plugin>
-  </gazebo>
+  <!-- 激光雷达（安装在底座顶部，用于AMCL定位） -->
+  <link name="laser_link">
+    <visual>
+      <geometry>
+        <cylinder length="0.05" radius="0.03"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0 0 1 1"/>
+      </material>
+      <pose>0 0 0 0 0 0</pose>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.05" radius="0.03"/>
+      </geometry>
+      <pose>0 0 0 0 0 0</pose>
+    </collision>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.00001" ixy="0.0" ixz="0.0" iyy="0.00001" iyz="0.0" izz="0.00001"/>
+    </inertial>
+  </link>
+  <!-- 激光雷达关节 -->
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser_link"/>
+    <origin xyz="0 0 0.2" rpy="0 0 0"/>
+  </joint>
+
+<!-- Gazebo插件（让机器人在仿真中动起来） -->
+<!-- 差速驱动插件（控制左右轮转速，发布 TF） -->
+<gazebo>
+  <plugin name="gazebo_ros_diff_drive" filename="libgazebo_ros_diff_drive.so">
+    <update_rate>50</update_rate>
+    <ros>
+      <namespace>/</namespace>
+      <remapping>cmd_vel:=/robot/cmd_vel</remapping>
+      <remapping>odom:=/odom</remapping>
+    </ros>
+    <!-- 左右轮关节 -->
+    <left_joint>left_wheel_joint</left_joint>
+    <right_joint>right_wheel_joint</right_joint>
+    <!-- 轮子参数 -->
+    <wheel_separation>0.34</wheel_separation>
+    <wheel_separation_scaling>1.0</wheel_separation_scaling>
+    <wheel_diameter>0.16</wheel_diameter>
+    <wheel_diameter_scaling>1.0</wheel_diameter_scaling>
+    <!-- 速度限制 -->
+    <max_wheel_torque>20</max_wheel_torque>
+    <max_acceleration>1.0</max_acceleration>
+    <!-- TF 发布关键参数 -->
+    <publish_odom>true</publish_odom>
+    <publish_odom_tf>true</publish_odom_tf>
+    <publish_wheel_tf>false</publish_wheel_tf>
+    <odom_frame>odom</odom_frame>
+    <robot_base_frame>base_link</robot_base_frame>
+    <odom_source>world</odom_source>
+  </plugin>
+</gazebo>
 
   <!-- 相机插件（发布图像话题） -->
   <gazebo reference="camera_link">
     <sensor name="camera" type="camera">
-      <update_rate>30</update_rate> <!-- 帧率30Hz -->
-      <camera name="camera">
-        <horizontal_fov>1.57</horizontal_fov> <!-- 视场角90度 -->
-        <image width="640" height="480" format="R8G8B8"/>
-        <clip near="0.1" far="10.0"/> <!-- 拍摄距离0.1-10m -->
+      <update_rate>30</update_rate>
+      <camera>
+        <horizontal_fov>1.57</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.1</near>
+          <far>10.0</far>
+        </clip>
       </camera>
       <plugin name="gazebo_ros_camera" filename="libgazebo_ros_camera.so">
         <ros>
           <namespace>/</namespace>
         </ros>
-        <topic_name>camera/image_raw</topic_name> <!-- 图像话题名称 -->
+        <frame_name>camera_link</frame_name>
+        <image_topic_name>image_raw</image_topic_name>
+        <camera_info_topic_name>camera_info</camera_info_topic_name>
       </plugin>
     </sensor>
   </gazebo>
@@ -214,7 +266,7 @@
       <ray>
         <scan>
           <horizontal>
-            <samples>1</samples> <!-- 单束超声波 -->
+            <samples>1</samples>
             <resolution>1.0</resolution>
             <min_angle>0.0</min_angle>
             <max_angle>0.0</max_angle>
@@ -222,7 +274,7 @@
         </scan>
         <range>
           <min>0.05</min>
-          <max>2.0</max> <!-- 探测距离0.05-2m -->
+          <max>2.0</max>
           <resolution>0.01</resolution>
         </range>
       </ray>
@@ -230,7 +282,37 @@
         <ros>
           <namespace>/</namespace>
         </ros>
-        <topic_name>ultrasonic/range</topic_name> <!-- 距离话题名称 -->
+        <frame_name>ultrasonic_link</frame_name>
+        <topic_name>ultrasonic/range</topic_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- 激光雷达插件（发布/scan话题，用于AMCL定位） -->
+  <gazebo reference="laser_link">
+    <sensor name="laser" type="ray">
+      <update_rate>10</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1.0</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.1</min>
+          <max>10.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <plugin name="gazebo_ros_ray" filename="libgazebo_ros_ray.so">
+        <ros>
+          <namespace>/</namespace>
+        </ros>
+        <frame_name>laser_link</frame_name>
+        <topic_name>scan</topic_name>
       </plugin>
     </sensor>
   </gazebo>

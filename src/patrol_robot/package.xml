@@ -15,7 +15,27 @@
   <depend>action_msgs</depend>
   <depend>cv_bridge</depend>
   <depend>image_transport</depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <depend>tf2_tools</depend>
 
+  <!-- Gazebo 仿真相关依赖 -->
+  <depend>gazebo_ros</depend>
+  <depend>gazebo_plugins</depend>
+  <depend>gazebo_ros_pkgs</depend>
+  <depend>xacro</depend>
+
+  <!-- 导航相关依赖 -->
+  <depend>nav2_bringup</depend>
+  <depend>nav2_common</depend>
+  <depend>nav2_lifecycle_manager</depend>
+
+  <!-- 机器人状态发布 -->
+  <depend>robot_state_publisher</depend>
+  <depend>joint_state_publisher</depend>
+  <depend>joint_state_publisher_gui</depend>
+
+  <exec_depend>ament_index_python</exec_depend>
+  
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
   <test_depend>ament_pep257</test_depend>

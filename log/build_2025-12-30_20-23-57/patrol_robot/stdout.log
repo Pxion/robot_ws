@@ -1,0 +1,33 @@
+running egg_info
+writing ../../build/patrol_robot/patrol_robot.egg-info/PKG-INFO
+writing dependency_links to ../../build/patrol_robot/patrol_robot.egg-info/dependency_links.txt
+writing entry points to ../../build/patrol_robot/patrol_robot.egg-info/entry_points.txt
+writing requirements to ../../build/patrol_robot/patrol_robot.egg-info/requires.txt
+writing top-level names to ../../build/patrol_robot/patrol_robot.egg-info/top_level.txt
+reading manifest file '../../build/patrol_robot/patrol_robot.egg-info/SOURCES.txt'
+writing manifest file '../../build/patrol_robot/patrol_robot.egg-info/SOURCES.txt'
+running build
+running build_py
+copying patrol_robot/scripts/tf_checker.py -> /home/pxion/robot_ws/build/patrol_robot/build/lib/patrol_robot/scripts
+copying patrol_robot/scripts/map_status_checker.py -> /home/pxion/robot_ws/build/patrol_robot/build/lib/patrol_robot/scripts
+running install
+running install_lib
+copying /home/pxion/robot_ws/build/patrol_robot/build/lib/patrol_robot/scripts/tf_checker.py -> /home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages/patrol_robot/scripts
+copying /home/pxion/robot_ws/build/patrol_robot/build/lib/patrol_robot/scripts/map_status_checker.py -> /home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages/patrol_robot/scripts
+byte-compiling /home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages/patrol_robot/scripts/tf_checker.py to tf_checker.cpython-310.pyc
+byte-compiling /home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages/patrol_robot/scripts/map_status_checker.py to map_status_checker.cpython-310.pyc
+running install_data
+copying package.xml -> /home/pxion/robot_ws/install/patrol_robot/share/patrol_robot
+copying patrol_robot/launch/patrol_robot_launch.py -> /home/pxion/robot_ws/install/patrol_robot/share/patrol_robot/launch
+copying patrol_robot/urdf/patrol_robot.urdf -> /home/pxion/robot_ws/install/patrol_robot/share/patrol_robot/urdf
+running install_egg_info
+removing '/home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages/patrol_robot-0.0.0-py3.10.egg-info' (and everything under it)
+Copying ../../build/patrol_robot/patrol_robot.egg-info to /home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages/patrol_robot-0.0.0-py3.10.egg-info
+running install_scripts
+Installing anomaly_detection_node script to /home/pxion/robot_ws/install/patrol_robot/lib/patrol_robot
+Installing initial_pose_publisher script to /home/pxion/robot_ws/install/patrol_robot/lib/patrol_robot
+Installing map_status_checker script to /home/pxion/robot_ws/install/patrol_robot/lib/patrol_robot
+Installing obstacle_avoidance_node script to /home/pxion/robot_ws/install/patrol_robot/lib/patrol_robot
+Installing patrol_node script to /home/pxion/robot_ws/install/patrol_robot/lib/patrol_robot
+Installing tf_checker script to /home/pxion/robot_ws/install/patrol_robot/lib/patrol_robot
+writing list of installed files to '/home/pxion/robot_ws/build/patrol_robot/install.log'
