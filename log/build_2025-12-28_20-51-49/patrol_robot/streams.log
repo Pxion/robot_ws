@@ -1,0 +1,39 @@
+[0.567s] Invoking command in '/home/pxion/robot_ws/build/patrol_robot': PYTHONPATH=/home/pxion/robot_ws/build/patrol_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/pxion/robot_ws/build/patrol_robot/build
+[0.768s] running develop
+[0.884s] Removing /home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages/patrol-robot.egg-link (link to .)
+[0.919s] Invoked command in '/home/pxion/robot_ws/build/patrol_robot' returned '0': PYTHONPATH=/home/pxion/robot_ws/build/patrol_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/pxion/robot_ws/build/patrol_robot/build
+[0.922s] Invoking command in '/home/pxion/robot_ws/src/patrol_robot': PYTHONPATH=/home/pxion/robot_ws/build/patrol_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/patrol_robot build --build-base /home/pxion/robot_ws/build/patrol_robot/build install --record /home/pxion/robot_ws/build/patrol_robot/install.log --single-version-externally-managed install_data --force
+[1.153s] running egg_info
+[1.154s] writing ../../build/patrol_robot/patrol_robot.egg-info/PKG-INFO
+[1.155s] writing dependency_links to ../../build/patrol_robot/patrol_robot.egg-info/dependency_links.txt
+[1.155s] writing entry points to ../../build/patrol_robot/patrol_robot.egg-info/entry_points.txt
+[1.155s] writing requirements to ../../build/patrol_robot/patrol_robot.egg-info/requires.txt
+[1.155s] writing top-level names to ../../build/patrol_robot/patrol_robot.egg-info/top_level.txt
+[1.157s] reading manifest file '../../build/patrol_robot/patrol_robot.egg-info/SOURCES.txt'
+[1.158s] writing manifest file '../../build/patrol_robot/patrol_robot.egg-info/SOURCES.txt'
+[1.158s] running build
+[1.159s] running build_py
+[1.159s] creating /home/pxion/robot_ws/build/patrol_robot/build
+[1.159s] creating /home/pxion/robot_ws/build/patrol_robot/build/lib
+[1.159s] creating /home/pxion/robot_ws/build/patrol_robot/build/lib/patrol_robot
+[1.159s] copying patrol_robot/__init__.py -> /home/pxion/robot_ws/build/patrol_robot/build/lib/patrol_robot
+[1.159s] running install
+[1.160s] running install_lib
+[1.160s] creating /home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages/patrol_robot
+[1.160s] copying /home/pxion/robot_ws/build/patrol_robot/build/lib/patrol_robot/__init__.py -> /home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages/patrol_robot
+[1.160s] byte-compiling /home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages/patrol_robot/__init__.py to __init__.cpython-310.pyc
+[1.162s] running install_data
+[1.162s] copying resource/patrol_robot -> /home/pxion/robot_ws/install/patrol_robot/share/ament_index/resource_index/packages
+[1.162s] copying package.xml -> /home/pxion/robot_ws/install/patrol_robot/share/patrol_robot
+[1.162s] copying patrol_robot/launch/patrol_robot_launch.py -> /home/pxion/robot_ws/install/patrol_robot/share/patrol_robot/launch
+[1.162s] copying patrol_robot/urdf/patrol_robot.urdf -> /home/pxion/robot_ws/install/patrol_robot/share/patrol_robot/urdf
+[1.162s] copying patrol_robot/world/patrol_world.sdf -> /home/pxion/robot_ws/install/patrol_robot/share/patrol_robot/world
+[1.162s] copying patrol_robot/config/nav2_params.yaml -> /home/pxion/robot_ws/install/patrol_robot/share/patrol_robot/config
+[1.162s] running install_egg_info
+[1.164s] Copying ../../build/patrol_robot/patrol_robot.egg-info to /home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages/patrol_robot-0.0.0-py3.10.egg-info
+[1.178s] running install_scripts
+[1.194s] Installing anomaly_detection_node script to /home/pxion/robot_ws/install/patrol_robot/lib/patrol_robot
+[1.195s] Installing obstacle_avoidance_node script to /home/pxion/robot_ws/install/patrol_robot/lib/patrol_robot
+[1.195s] Installing patrol_node script to /home/pxion/robot_ws/install/patrol_robot/lib/patrol_robot
+[1.196s] writing list of installed files to '/home/pxion/robot_ws/build/patrol_robot/install.log'
+[1.214s] Invoked command in '/home/pxion/robot_ws/src/patrol_robot' returned '0': PYTHONPATH=/home/pxion/robot_ws/build/patrol_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pxion/robot_ws/install/patrol_robot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/patrol_robot build --build-base /home/pxion/robot_ws/build/patrol_robot/build install --record /home/pxion/robot_ws/build/patrol_robot/install.log --single-version-externally-managed install_data --force

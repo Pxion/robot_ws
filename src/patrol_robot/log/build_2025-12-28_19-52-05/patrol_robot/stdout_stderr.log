@@ -1,0 +1,32 @@
+running develop
+running egg_info
+creating patrol_robot.egg-info
+writing patrol_robot.egg-info/PKG-INFO
+writing dependency_links to patrol_robot.egg-info/dependency_links.txt
+writing entry points to patrol_robot.egg-info/entry_points.txt
+writing requirements to patrol_robot.egg-info/requires.txt
+writing top-level names to patrol_robot.egg-info/top_level.txt
+writing manifest file 'patrol_robot.egg-info/SOURCES.txt'
+reading manifest file 'patrol_robot.egg-info/SOURCES.txt'
+writing manifest file 'patrol_robot.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/lib/python3.10/site-packages/patrol-robot.egg-link (link to .)
+Installing anomaly_detection_node script to /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/lib/patrol_robot
+Installing obstacle_avoidance_node script to /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/lib/patrol_robot
+Installing patrol_node script to /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/lib/patrol_robot
+
+Installed /home/pxion/robot_ws/src/patrol_robot/build/patrol_robot
+running symlink_data
+creating /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/share/ament_index
+creating /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/share/ament_index/resource_index
+creating /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/share/ament_index/resource_index/packages
+symbolically linking /home/pxion/robot_ws/src/patrol_robot/build/patrol_robot/resource/patrol_robot -> /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/share/ament_index/resource_index/packages
+symbolically linking /home/pxion/robot_ws/src/patrol_robot/build/patrol_robot/package.xml -> /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/share/patrol_robot
+creating /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/share/patrol_robot/launch
+symbolically linking /home/pxion/robot_ws/src/patrol_robot/build/patrol_robot/patrol_robot/launch/patrol_robot_launch.py -> /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/share/patrol_robot/launch
+creating /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/share/patrol_robot/urdf
+symbolically linking /home/pxion/robot_ws/src/patrol_robot/build/patrol_robot/patrol_robot/urdf/patrol_robot.urdf -> /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/share/patrol_robot/urdf
+creating /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/share/patrol_robot/world
+symbolically linking /home/pxion/robot_ws/src/patrol_robot/build/patrol_robot/patrol_robot/world/patrol_world.sdf -> /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/share/patrol_robot/world
+creating /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/share/patrol_robot/config
+symbolically linking /home/pxion/robot_ws/src/patrol_robot/build/patrol_robot/patrol_robot/config/nav2_params.yaml -> /home/pxion/robot_ws/src/patrol_robot/install/patrol_robot/share/patrol_robot/config

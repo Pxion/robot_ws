@@ -1,0 +1,5 @@
+[console_scripts]
+anomaly_detection_node = patrol_robot.scripts.anomaly_detection_node:main
+obstacle_avoidance_node = patrol_robot.scripts.obstacle_avoidance_node:main
+patrol_node = patrol_robot.scripts.patrol_node:main
+
